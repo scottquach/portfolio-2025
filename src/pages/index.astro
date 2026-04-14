@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Projects from '../components/Projects.astro';
 import BlogList from '../components/BlogList.astro';
+import { formatMediaWeekLabel, getMediaWeekPath, mediaConsumedByWeek } from '../data/media-consumed';
 ---
 
 <BaseLayout>
@@ -53,6 +54,27 @@ import BlogList from '../components/BlogList.astro';
             <section class="mb-10">
                 <div class="text-primary text-xl font-semibold text-left mb-5">Today I thought</div>
                 <BlogList />
+            </section>
+
+            <section class="mb-10">
+                <div class="mb-3 text-left text-xl font-semibold text-primary">Media I consumed</div>
+                <div class="space-y-3 text-gray-800 dark:text-gray-200">
+                    {
+                        mediaConsumedByWeek.length > 0 ? (
+                            <div>
+                                {mediaConsumedByWeek.map((week) => (
+                                    <a class="font-medium hover:underline" href={getMediaWeekPath(week.weekOf)}>
+                                        {formatMediaWeekLabel(week.weekOf)}
+                                    </a>
+                                ))}
+                            </div>
+                        ) : (
+                            <p class="text-sm text-gray-600 dark:text-gray-400">
+                                Add a week in `src/data/media-consumed.ts` to start the archive.
+                            </p>
+                        )
+                    }
+                </div>
             </section>
 
             <section>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatMediaWeekLabel, mediaConsumedByWeek } from '../../data/media-consumed';
+
+export function getStaticPaths() {
+    return mediaConsumedByWeek.map((week) => ({
+        params: { week: week.weekOf },
+        props: { week },
+    }));
+}
+
+const { week } = Astro.props;
+---
+
+<BaseLayout title={`${formatMediaWeekLabel(week.weekOf)} | Scott Quach`}>
+    <main class="mx-auto flex w-full max-w-[46rem] flex-1 flex-col px-6 pb-40 pt-5">
+        <div class="flex items-center gap-7">
+            <h1 class="text-left text-lg font-semibold text-primary">Scott Quach</h1>
+            <a href="/" class="text-sm hover:underline">Home</a>
+        </div>
+
+        <section class="mt-8 space-y-2">
+            <h1 class="text-2xl font-bold text-primary md:text-3xl">
+                {formatMediaWeekLabel(week.weekOf)}
+            </h1>
+        </section>
+
+        <section class="mt-10">
+            <ul class="list-disc space-y-2 pl-5 text-gray-800 dark:text-gray-200">
+                {
+                    week.links.map((link) => (
+                        <li>
+                            <a class="text-primary hover:underline" href={link.href} target="_blank" rel="noreferrer">
+                                {link.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
+
+        <section class="mt-10 text-sm text-gray-600 dark:text-gray-400">
+            <a class="hover:underline" href="/"> Back to home</a>
+        </section>
+    </main>
+</BaseLayout>
