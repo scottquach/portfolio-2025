@@ -1,10 +1,10 @@
 ---
 const projects = [
     {
-        name: 'Journal Librarian',
-        technologies: ['Agents SDK', 'Claude', 'Telegram', 'Obsidian'],
-        description: 'Decrease the friction of stream of thought journaling',
-        link: 'https://github.com/scottquach/claude-librarian',
+        name: 'Jotlist: Outliner & Planner',
+        technologies: ['Tauri', 'Convex'],
+        description: 'An outliner and planner for the 3 natural time horizons: today, week, and month.',
+        link: 'https://usejotlist.com/',
     },
     {
         name: 'Birdseye Calendar - Your year in one view',
@@ -40,15 +40,13 @@ const projects = [
 ---
 
 <div class="flex flex-col divide-y divide-gray-200/80 dark:divide-gray-800">
-    {
-        projects.map((project) => (
-            <a href={project.link} target="_blank" rel="noreferrer" class="group block py-3.5 first:pt-0">
-                <section class="flex flex-col gap-1">
-                    <h3 class="font-medium text-primary group-hover:underline">{project.name}</h3>
-                    <p class="text-sm ">{project.description}</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-500">{project.technologies.join(', ')}</p>
-                </section>
-            </a>
-        ))
-    }
+    {projects.map((project) => (
+        <a href={project.link} target="_blank" rel="noreferrer" class="group block py-3.5 first:pt-0">
+            <section class="flex flex-col gap-1">
+                <h3 class="font-medium text-primary group-hover:underline">{project.name}</h3>
+                <p class="text-sm">{project.description}</p>
+                <p class="text-xs text-gray-500 dark:text-gray-500">{project.technologies.join(', ')}</p>
+            </section>
+        </a>
+    ))}
 </div>
